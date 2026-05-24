@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⚠️ You've Been Phished!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0a0a0a;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,60,60,0.15) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    }
+    .container {
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .warning-icon {
+      font-size: 80px;
+      margin-bottom: 24px;
+      animation: shake 0.5s ease 0.3s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: rotate(0); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #ff3c3c;
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: #aaa;
+      margin-bottom: 48px;
+      font-weight: 300;
+    }
+    .good-news {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .good-news h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: #4ade80;
+      margin-bottom: 16px;
+    }
+    .good-news p {
+      color: #ccc;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+    .red-flags {
+      background: rgba(255,60,60,0.08);
+      border: 1px solid rgba(255,60,60,0.2);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 32px;
+      text-align: left;
+    }
+    .red-flags h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: #ff3c3c;
+      margin-bottom: 16px;
+    }
+    .flag-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: #ccc;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .flag-item .icon { font-size: 18px; flex-shrink: 0; }
+    .tips {
+      background: rgba(74,222,128,0.08);
+      border: 1px solid rgba(74,222,128,0.2);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+      text-align: left;
+    }
+    .tips h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      color: #4ade80;
+      margin-bottom: 16px;
+    }
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: #ccc;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .tip-item .num {
+      background: #4ade80;
+      color: #0a0a0a;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .btn-quiz {
+      background: #ff3c3c;
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-right: 12px;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-quiz:hover {
+      background: #e02020;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255,60,60,0.4);
+    }
+    .btn-home {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-home:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #ff3c3c;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #888;
+      margin-top: 4px;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 32px; }
+      .stats { grid-template-columns: 1fr; }
+      .btn-quiz, .btn-home { display: block; margin: 8px 0; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <div class="container">
+    <div class="warning-icon">🎣</div>
+    <h1>You've Been Phished!</h1>
+    <p class="subtitle">Don't worry — this was just a simulation to raise awareness.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">3.4B</div>
+        <div class="stat-label">Phishing emails sent daily</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">36%</div>
+        <div class="stat-label">Of breaches involve phishing</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$17,700</div>
+        <div class="stat-label">Lost per minute to phishing</div>
+      </div>
+    </div>
+
+    <div class="good-news">
+      <h2>✅ The Good News</h2>
+      <p>This was a <strong style="color:white;">controlled simulation</strong>. No real data was captured. Your password was never sent anywhere. This exercise is designed to help you recognize phishing attacks before they happen in real life.</p>
+    </div>
+
+    <div class="red-flags">
+      <h2>🚩 Red Flags You Missed</h2>
+      <div class="flag-item">
+        <span class="icon">🔗</span>
+        <span>The URL was NOT accounts.google.com — always check the address bar carefully before entering credentials.</span>
+      </div>
+      <div class="flag-item">
+        <span class="icon">📧</span>
+        <span>You may have received a suspicious email with urgency — real companies rarely ask you to "verify immediately."</span>
+      </div>
+      <div class="flag-item">
+        <span class="icon">🔒</span>
+        <span>Always look for HTTPS and a valid padlock — but remember, phishing sites can have HTTPS too!</span>
+      </div>
+      <div class="flag-item">
+        <span class="icon">🎨</span>
+        <span>Even though the page looked real, subtle design differences exist — pixel-perfect clones are now common.</span>
+      </div>
+    </div>
+
+    <div class="tips">
+      <h2>🛡️ How to Protect Yourself</h2>
+      <div class="tip-item">
+        <div class="num">1</div>
+        <span>Always verify the URL before entering credentials. Type the address manually instead of clicking links.</span>
+      </div>
+      <div class="tip-item">
+        <div class="num">2</div>
+        <span>Enable Two-Factor Authentication (2FA) on all your accounts — even if phished, attackers can't login.</span>
+      </div>
+      <div class="tip-item">
+        <div class="num">3</div>
+        <span>Never enter passwords from links in emails or messages — go directly to the website instead.</span>
+      </div>
+      <div class="tip-item">
+        <div class="num">4</div>
+        <span>Use a password manager — it will not autofill on fake sites since the domain won't match.</span>
+      </div>
+      <div class="tip-item">
+        <div class="num">5</div>
+        <span>Report suspicious emails to your IT team or use "Report Phishing" buttons in Gmail/Outlook.</span>
+      </div>
+    </div>
+
+    <a href="quiz.html" class="btn-quiz">Test Your Knowledge →</a>
+    <a href="index.html" class="btn-home">Try Again</a>
+  </div>
+</body>
+</html>

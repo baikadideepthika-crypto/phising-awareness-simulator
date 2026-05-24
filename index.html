@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign in - Google Accounts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #f1f3f4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+    .logo { margin-bottom: 24px; }
+    .logo img {
+      width: 75px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-family: 'Google Sans', sans-serif;
+      color: #202124;
+      letter-spacing: -0.5px;
+    }
+    .logo-text span:nth-child(1) { color: #4285F4; }
+    .logo-text span:nth-child(2) { color: #EA4335; }
+    .logo-text span:nth-child(3) { color: #FBBC05; }
+    .logo-text span:nth-child(4) { color: #4285F4; }
+    .logo-text span:nth-child(5) { color: #34A853; }
+    .logo-text span:nth-child(6) { color: #EA4335; }
+    h1 {
+      font-family: 'Google Sans', sans-serif;
+      font-size: 24px;
+      color: #202124;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: #5f6368;
+      margin-bottom: 32px;
+    }
+    .input-group {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      font-size: 16px;
+      color: #202124;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .input-group input:focus {
+      border-color: #1a73e8;
+      box-shadow: 0 0 0 2px rgba(26,115,232,0.2);
+    }
+    .forgot {
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    .forgot a {
+      color: #1a73e8;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .btn-next {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      float: right;
+      transition: background 0.2s;
+    }
+    .btn-next:hover { background: #1557b0; }
+    .btn-create {
+      background: none;
+      color: #1a73e8;
+      border: none;
+      font-size: 14px;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      float: left;
+      transition: background 0.2s;
+      padding: 10px 0;
+    }
+    .actions { overflow: hidden; }
+    footer {
+      margin-top: 24px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    footer a {
+      color: #5f6368;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+    .lang {
+      margin-top: 16px;
+      color: #5f6368;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-text">
+        <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+      </div>
+    </div>
+    <h1>Sign in</h1>
+    <p class="subtitle">Use your Google Account</p>
+    <div class="input-group">
+      <input type="email" id="email" placeholder="Email or phone" autofocus />
+    </div>
+    <div class="forgot">
+      <a href="#">Forgot email?</a>
+    </div>
+    <p style="font-size:14px; color:#5f6368; text-align:left; margin-bottom:24px;">
+      Not your computer? Use Guest mode to sign in privately.
+      <a href="#" style="color:#1a73e8;">Learn more</a>
+    </p>
+    <div class="actions">
+      <button class="btn-create">Create account</button>
+      <button class="btn-next" onclick="tryLogin()">Next</button>
+    </div>
+  </div>
+  <footer>
+    <a href="#">Help</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+  </footer>
+  <div class="lang">English (United States) ▼</div>
+
+  <script>
+    function tryLogin() {
+      const email = document.getElementById('email').value;
+      if (email.trim() === '') {
+        document.getElementById('email').style.borderColor = '#d93025';
+        return;
+      }
+      window.location.href = 'caught.html';
+    }
+    document.getElementById('email').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') tryLogin();
+    });
+  </script>
+</body>
+</html>

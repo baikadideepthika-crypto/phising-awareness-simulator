@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phishing Awareness Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #0a0a0a;
+      color: white;
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header p { color: #888; font-size: 16px; }
+    .progress-bar {
+      background: rgba(255,255,255,0.1);
+      border-radius: 50px;
+      height: 6px;
+      margin: 0 auto 48px;
+      max-width: 600px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ff3c3c, #ff8c00);
+      border-radius: 50px;
+      transition: width 0.4s ease;
+    }
+    .quiz-container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .question-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 24px;
+      display: none;
+      animation: slideIn 0.4s ease;
+    }
+    .question-card.active { display: block; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .question-num {
+      font-size: 13px;
+      color: #ff3c3c;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .question-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 28px;
+    }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .option:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
+    .option.correct { background: rgba(74,222,128,0.15); border-color: #4ade80; color: #4ade80; }
+    .option.wrong { background: rgba(255,60,60,0.15); border-color: #ff3c3c; color: #ff3c3c; }
+    .option.disabled { pointer-events: none; }
+    .explanation {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      display: none;
+    }
+    .explanation.show { display: block; }
+    .explanation.correct-exp { background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); color: #4ade80; }
+    .explanation.wrong-exp { background: rgba(255,60,60,0.1); border: 1px solid rgba(255,60,60,0.2); color: #ff8888; }
+    .btn-next {
+      margin-top: 24px;
+      background: #ff3c3c;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      transition: all 0.2s;
+    }
+    .btn-next.show { display: inline-block; }
+    .btn-next:hover { background: #e02020; transform: translateY(-2px); }
+    .result-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 48px;
+      text-align: center;
+      display: none;
+    }
+    .result-card.show { display: block; animation: slideIn 0.4s ease; }
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(#ff3c3c var(--pct), rgba(255,255,255,0.1) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      position: relative;
+    }
+    .score-inner {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: #0a0a0a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ff3c3c;
+    }
+    .score-label { font-size: 12px; color: #888; }
+    .result-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .result-msg { color: #aaa; font-size: 16px; margin-bottom: 32px; line-height: 1.6; }
+    .btn-retry {
+      background: #ff3c3c;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 12px;
+      transition: all 0.2s;
+    }
+    .btn-retry:hover { background: #e02020; }
+    .btn-back {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+    .btn-back:hover { background: rgba(255,255,255,0.1); }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎣 Phishing Awareness Quiz</h1>
+    <p>Test your knowledge — can you spot a phishing attack?</p>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" id="progress" style="width:0%"></div>
+  </div>
+
+  <div class="quiz-container">
+
+    <div class="question-card active" id="q1">
+      <div class="question-num">Question 1 of 6</div>
+      <div class="question-text">You receive an email from "security@g00gle.com" asking you to verify your account. What should you do?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 'q1')">Click the link and verify immediately</button>
+        <button class="option" onclick="answer(this, true, 'q1')">Check the sender's domain carefully — "g00gle.com" is not Google</button>
+        <button class="option" onclick="answer(this, false, 'q1')">Reply to the email asking if it's real</button>
+        <button class="option" onclick="answer(this, false, 'q1')">Forward to friends to warn them</button>
+      </div>
+      <div class="explanation" id="exp-q1"></div>
+      <button class="btn-next" id="next-q1" onclick="nextQuestion(2)">Next Question →</button>
+    </div>
+
+    <div class="question-card" id="q2">
+      <div class="question-num">Question 2 of 6</div>
+      <div class="question-text">A website has HTTPS and a padlock icon. Does this mean it's safe to enter your password?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 'q2')">Yes, HTTPS always means it's legitimate</button>
+        <button class="option" onclick="answer(this, true, 'q2')">No — HTTPS only means the connection is encrypted, not that the site is trustworthy</button>
+        <button class="option" onclick="answer(this, false, 'q2')">Yes, if it has a padlock it's verified by Google</button>
+        <button class="option" onclick="answer(this, false, 'q2')">Only if the padlock is green</button>
+      </div>
+      <div class="explanation" id="exp-q2"></div>
+      <button class="btn-next" id="next-q2" onclick="nextQuestion(3)">Next Question →</button>
+    </div>
+
+    <div class="question-card" id="q3">
+      <div class="question-num">Question 3 of 6</div>
+      <div class="question-text">Which URL is the real PayPal website?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 'q3')">paypal.com.secure-login.net</button>
+        <button class="option" onclick="answer(this, false, 'q3')">secure.paypal-login.com</button>
+        <button class="option" onclick="answer(this, true, 'q3')">paypal.com</button>
+        <button class="option" onclick="answer(this, false, 'q3')">www-paypal.com</button>
+      </div>
+      <div class="explanation" id="exp-q3"></div>
+      <button class="btn-next" id="next-q3" onclick="nextQuestion(4)">Next Question →</button>
+    </div>
+
+    <div class="question-card" id="q4">
+      <div class="question-num">Question 4 of 6</div>
+      <div class="question-text">What is the BEST protection against phishing even if you accidentally enter your password?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 'q4')">A strong antivirus software</button>
+        <button class="option" onclick="answer(this, true, 'q4')">Two-Factor Authentication (2FA)</button>
+        <button class="option" onclick="answer(this, false, 'q4')">Using a VPN</button>
+        <button class="option" onclick="answer(this, false, 'q4')">Changing your password frequently</button>
+      </div>
+      <div class="explanation" id="exp-q4"></div>
+      <button class="btn-next" id="next-q4" onclick="nextQuestion(5)">Next Question →</button>
+    </div>
+
+    <div class="question-card" id="q5">
+      <div class="question-num">Question 5 of 6</div>
+      <div class="question-text">An email says "Your account will be suspended in 24 hours! Click here NOW." This is a sign of:</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 'q5')">A legitimate security alert</button>
+        <button class="option" onclick="answer(this, true, 'q5')">Urgency manipulation — a common phishing tactic</button>
+        <button class="option" onclick="answer(this, false, 'q5')">An automated system notification</button>
+        <button class="option" onclick="answer(this, false, 'q5')">A routine maintenance notice</button>
+      </div>
+      <div class="explanation" id="exp-q5"></div>
+      <button class="btn-next" id="next-q5" onclick="nextQuestion(6)">Next Question →</button>
+    </div>
+
+    <div class="question-card" id="q6">
+      <div class="question-num">Question 6 of 6</div>
+      <div class="question-text">Your password manager doesn't autofill on a login page you visit from an email link. What does this mean?</div>
+      <div class="options">
+        <button class="option" onclick="answer(this, false, 'q6')">The password manager is broken</button>
+        <button class="option" onclick="answer(this, false, 'q6')">You need to update your browser</button>
+        <button class="option" onclick="answer(this, true, 'q6')">The domain doesn't match — this is likely a phishing site</button>
+        <button class="option" onclick="answer(this, false, 'q6')">You should manually type your password</button>
+      </div>
+      <div class="explanation" id="exp-q6"></div>
+      <button class="btn-next" id="next-q6" onclick="showResult()">See Results →</button>
+    </div>
+
+    <div class="result-card" id="result">
+      <div class="score-circle" id="scoreCircle">
+        <div class="score-inner">
+          <div class="score-num" id="scoreNum">0/6</div>
+          <div class="score-label">Score</div>
+        </div>
+      </div>
+      <div class="result-title" id="resultTitle"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <button class="btn-retry" onclick="resetQuiz()">Retry Quiz</button>
+      <a href="index.html" class="btn-back">Back to Simulator</a>
+    </div>
+
+  </div>
+
+  <script>
+    const explanations = {
+      q1: {
+        correct: "✅ Correct! 'g00gle.com' uses zeros instead of 'o' — this is called typosquatting. Always check the exact domain spelling.",
+        wrong: "❌ Incorrect. The domain 'g00gle.com' is fake — it uses zeros instead of the letter 'o'. Never click links from suspicious senders."
+      },
+      q2: {
+        correct: "✅ Correct! HTTPS encrypts data in transit but doesn't verify the site's identity. Phishing sites regularly use HTTPS.",
+        wrong: "❌ Incorrect. HTTPS only encrypts the connection — phishing sites can and do use HTTPS to appear legitimate."
+      },
+      q3: {
+        correct: "✅ Correct! The real domain is 'paypal.com'. Attackers use subdomains like 'paypal.com.fake.net' where the real domain is 'fake.net'.",
+        wrong: "❌ Incorrect. Always read URLs from right to left — the main domain comes before the last slash, not the first dot."
+      },
+      q4: {
+        correct: "✅ Correct! 2FA means attackers need your phone/device too — even with your password, they can't access your account.",
+        wrong: "❌ Incorrect. Two-Factor Authentication (2FA) is the best protection — even if phished, attackers can't login without your second factor."
+      },
+      q5: {
+        correct: "✅ Correct! Creating urgency and panic is a classic phishing tactic to make you act before thinking. Always pause and verify.",
+        wrong: "❌ Incorrect. Urgency language like '24 hours' or 'Act NOW' is a classic phishing red flag designed to bypass your rational thinking."
+      },
+      q6: {
+        correct: "✅ Correct! Password managers match domains exactly — if it won't autofill, the domain is different from the real site.",
+        wrong: "❌ Incorrect. Password managers are smart — they only autofill on exact domain matches. No autofill = domain mismatch = likely phishing."
+      }
+    };
+
+    let score = 0;
+    let current = 1;
+
+    function answer(btn, isCorrect, qId) {
+      const options = btn.parentElement.querySelectorAll('.option');
+      options.forEach(opt => opt.classList.add('disabled'));
+      const exp = document.getElementById('exp-' + qId);
+      const nextBtn = document.getElementById('next-' + qId);
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        exp.textContent = explanations[qId].correct;
+        exp.className = 'explanation show correct-exp';
+        score++;
+      } else {
+        btn.classList.add('wrong');
+        exp.textContent = explanations[qId].wrong;
+        exp.className = 'explanation show wrong-exp';
+        options.forEach(opt => {
+          if (opt.onclick && opt.onclick.toString().includes('true')) {
+            opt.classList.add('correct');
+          }
+        });
+      }
+      nextBtn.classList.add('show');
+      updateProgress();
+    }
+
+    function nextQuestion(num) {
+      document.getElementById('q' + (num-1)).classList.remove('active');
+      document.getElementById('q' + num).classList.add('active');
+      current = num;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const pct = (current / 6) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    }
+
+    function showResult() {
+      document.getElementById('q6').classList.remove('active');
+      const result = document.getElementById('result');
+      result.classList.add('show');
+
+      const pct = Math.round((score / 6) * 100);
+      document.getElementById('scoreCircle').style.setProperty('--pct', pct + '%');
+      document.getElementById('scoreNum').textContent = score + '/6';
+
+      let title, msg;
+      if (score === 6) {
+        title = "🏆 Phishing Expert!";
+        msg = "Outstanding! You identified every phishing attempt correctly. You're well-equipped to protect yourself and others from phishing attacks.";
+      } else if (score >= 4) {
+        title = "👍 Good Awareness!";
+        msg = "Great job! You have solid phishing awareness. Review the questions you missed and stay vigilant — attackers are always evolving their tactics.";
+      } else if (score >= 2) {
+        title = "⚠️ Needs Improvement";
+        msg = "You caught some phishing attempts but missed others. Consider enabling 2FA on all accounts and using a password manager for better protection.";
+      } else {
+        title = "🎯 High Risk!";
+        msg = "You're currently vulnerable to phishing attacks. Please review the tips on the previous page and consider taking a full cybersecurity awareness course.";
+      }
+
+      document.getElementById('resultTitle').textContent = title;
+      document.getElementById('resultMsg').textContent = msg;
+      document.getElementById('progress').style.width = '100%';
+    }
+
+    function resetQuiz() {
+      score = 0;
+      current = 1;
+      document.getElementById('result').classList.remove('show');
+      document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+      document.getElementById('q1').classList.add('active');
+      document.querySelectorAll('.option').forEach(o => {
+        o.classList.remove('correct', 'wrong', 'disabled');
+      });
+      document.querySelectorAll('.explanation').forEach(e => {
+        e.className = 'explanation';
+      });
+      document.querySelectorAll('.btn-next').forEach(b => {
+        b.classList.remove('show');
+      });
+      document.getElementById('progress').style.width = '0%';
+    }
+  </script>
+</body>
+</html>
